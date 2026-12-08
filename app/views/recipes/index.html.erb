@@ -15,12 +15,15 @@
 
 <h1>Your Recipes</h1>
 
-<%= link_to '新しいレシピを投稿する', new_recipe_path %> <% @recipes.each do |recipe| %>
-   
+<% if user_signed_in? %>
+<%= link_to '新しいレシピを投稿する', new_recipe_path %> 
+<% end %>  
+<% @recipes.each do |recipe| %>
   <div>  
+ <% if recipe.user == current_user %> 
    <%= link_to "編集", edit_recipe_path(recipe) %>
    <%= link_to "削除", recipe_path(recipe), data: { turbo_method: :delete, turbo_confirm: "本当に削除しますか？" } %>
-    
+   <% end %>   
    <p><%= image_tag recipe.image.url if recipe.image? %></p>
     
     <h2><%= link_to recipe.title, recipe_path(recipe) %></h2>
@@ -32,11 +35,14 @@
 
 <% if @recipes.empty? %>
   <p>まだレシピがありません</p>
-<% else %>  
+
   <% @recipes.each do |recipe| %>
+    <% if recipe.user == current_user %>
     <%= link_to "編集", edit_recipe_path(recipe) %> 
     <%= link_to "削除", recipe_path(recipe), data: { turbo_method: :delete, turbo_confirm: "本当に削除しますか？" } %>
+    <% end %>
     <div> 
+  
       
       
       <h2><%= link_to recipe.title, recipe_path(recipe) %></h2>

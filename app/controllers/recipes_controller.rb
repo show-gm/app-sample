@@ -3,6 +3,7 @@
 class RecipesController < ApplicationController
   # ログインユーザーのみアクセス可能
   before_action :authenticate_user!, only: [:new, :create] 
+  before_action :check_owner, only: [:edit, :update]
   
   def index
     @recipes = Recipe.all.order(id: :desc)
@@ -62,7 +63,14 @@ class RecipesController < ApplicationController
   end
 
   private
-  
+
+  def check_owner
+    @recipe = Recipe.find(params[:id])
+    unless @recipe.user_id == (current_user&.id )
+    redirect_to recipes_path, alert: "権限がありません"
+  end
+  end
+
    def recipe_params
     # DBカラム名（:content）に合わせて修正。以前の誤った :ingredients, :instructions を修正します。
     params.require(:recipe).permit(:title, :ingredients, :description, :content, :image) 

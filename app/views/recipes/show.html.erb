@@ -3,7 +3,7 @@
   <%= f.submit "検索する" %>
 <% end %>
 <h1>レシピの詳細</h1>
-
+<p><%= image_tag @recipe.image.url if @recipe.image? %></p>
 <div>
   <strong>レシピタイトル</strong>
   <p><%= @recipe.title %></p>
@@ -29,6 +29,7 @@
 <%= render "favorite_button", recipe: @recipe %>
 
 <!-- 編集画面へジャンプするリンク -->
+<% if @recipe.user == current_user %>
 <p><%= link_to "編集する", edit_recipe_path(@recipe) %></p>
-
+<% end %>
 <p><%= link_to "一覧に戻る", recipes_path %></p>
